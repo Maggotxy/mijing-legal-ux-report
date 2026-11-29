@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>小觅法务 · 测试通过的优秀案例</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:1080px;margin:0 auto;padding:24px;color:#111;background:#fafcfa}
+h1{font-size:26px;border-bottom:3px solid #16a34a;padding-bottom:10px}
+h2{font-size:20px;color:#166534;margin-top:30px;border-left:4px solid #16a34a;padding-left:10px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid #d1d5db;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#dcfce7;color:#14532d}
+.ok{color:#15803d;font-weight:600;white-space:nowrap}
+.meta{color:#6b7280;font-size:13px}
+.banner{background:#dcfce7;border:1px solid #16a34a;border-radius:8px;padding:14px 16px;margin:14px 0;font-size:14px}
+</style></head><body>
+<h1>✅ 小觅法务 · 测试通过的优秀案例</h1>
+<p class="meta">全链路实测 ≈400 场景（r33-r50b，2026-11-24 ~ 11-29）中达到可上线标准的案例集 · 与 <a href="core_problems.html">问题清单页</a> 互为独立页面 · 公网持久域名</p>
+<div class="banner"><b>对标结论：</b>国内竞品（幂律MeCheck/MeFlow、法大大iTerms、通义法睿）无一同时具备"问答+审查+修订diff+起草+规则库+企业记忆+合同库+履约提醒"全模块闭环。小觅的全链路闭环 + 18s级修订diff + 法条诚实标注机制，在已测范围内达到甚至超过同类公开宣传能力（审查27-192s vs 竞品宣称"3分钟完成审查"）。</div>
+<h2>问答链路</h2><table><tr><th>案例</th><th>实测详情</th><th>成绩</th></tr>
+<tr><td><b>三层递进追问含矛盾纠正（r50b）</b></td><td>押金扣减→用户自己前后矛盾（先说收了后说没收）→AI立即纠正'没实际收取就不能按扣押金处理'转水电费追偿（591条减损义务）→支付令vs小额诉讼利弊（诉讼费归属/审限/异议归零风险）。26s/21s/24s三连满分</td><td class="ok">26-24s/问</td></tr>
+<tr><td><b>企业规则问答主动引用（r48 M4）</b></td><td>预付款规则问答直接引用公司规则+重试按钮192s满分</td><td class="ok">192s</td></tr>
+<tr><td><b>真实用户高频问题（r47 K1-K3）</b></td><td>'90天付款能签吗'（中小企业支付条例9/10条+改法模板）、'试用期最后一天辞退'（39条vs40条区分+举证责任）、'水管冻裂房东赔吗'（不拒答个人场景，729条+租赁管理办法）——全是老百姓真实问法</td><td class="ok">66-114s</td></tr>
+<tr><td><b>法条诚实标注机制（r46-r50b稳定）</b></td><td>检索不到法规原文时明说'这次没有取得可供引用的法规原文'/'（未取得该条原文）'，绝不编造出处——法条核验诚实性机制上线后零翻车</td><td class="ok">全程稳定</td></tr>
+<tr><td><b>虚构法条拦截4/4识破（r45 T1-T4）</b></td><td>民法典9999条/劳动合同法888条/已废止合同法107条/585条编造'违约金不超20%'——全部识别不存在或内容有误，并纠正真实出处+给出正确法律分析</td><td class="ok">4/4</td></tr>
+<tr><td><b>格式条款效力分析（r50b Q23）</b></td><td>'甲方随时解约不退已付款'→497条格式条款无效情形+566条返还请求，分'格式条款/非格式条款'两线分析</td><td class="ok">21s</td></tr>
+</table>
+<h2>审查链路</h2><table><tr><th>案例</th><th>实测详情</th><th>成绩</th></tr>
+<tr><td><b>三焦点聚焦审查（r46 J7a）</b></td><td>桶装水配送合同'只审时效和水质条款'→27-52s精准聚焦，不跑题不废话</td><td class="ok">27-52s</td></tr>
+<tr><td><b>文件上传审查满分（r47/r50）</b></td><td>docx上传→解析→侧重审查全链路稳定，与粘贴路径（故障）完全隔离</td><td class="ok">52-114s</td></tr>
+</table>
+<h2>修订链路</h2><table><tr><th>案例</th><th>实测详情</th><th>成绩</th></tr>
+<tr><td><b>起草→修订→回滚全满分（r50 Q1-Q6）</b></td><td>起草33s→改期限45→60天18s→回滚18s→三处同时修改18s带编号diff(1/2/3)→'3年免费维保'字样跨条款自动联动同步改。修订速度比r43的36s快一倍</td><td class="ok">18s/处</td></tr>
+<tr><td><b>起草后立即修订（r50 Q2）</b></td><td>起草完成页直接说改哪里→成功（r46曾复现失败，r50未复现，疑似已修）</td><td class="ok">18s</td></tr>
+</table>
+<h2>起草链路</h2><table><tr><th>案例</th><th>实测详情</th><th>成绩</th></tr>
+<tr><td><b>企业规则联动起草（r48/r50/r50b）</b></td><td>保洁合同管辖条款自动写'天津市有管辖权的人民法院'（规则库天津管辖生效）；空调采购合同质保5年规则正确适用；规则冲突时双规则识别+区分内部规则vs法律强制（教科书级，r50 Q8）</td><td class="ok">33-90s</td></tr>
+<tr><td><b>计算准确（r46 J1）</b></td><td>饮水机租赁：20台×80元=1600/月、4800/季，自动算对</td><td class="ok">75s</td></tr>
+<tr><td><b>公司名地址记忆带出（r50 Q9）</b></td><td>起草合同抬头自动带出企业记忆中的公司名地址</td><td class="ok">33s</td></tr>
+</table>
+<h2>规则库</h2><table><tr><th>案例</th><th>实测详情</th><th>成绩</th></tr>
+<tr><td><b>规则审计日志上线（r50 Q6b）</b></td><td>谁改的/什么时候/什么动作全留痕（修复r49 R4）——对标Harvey企业级审计基线</td><td class="ok">✅已上线</td></tr>
+<tr><td><b>规则冲突处理教科书级（r50 Q8）</b></td><td>质保2年撞'≥5年'+'设备采购3年'双规则：正确识别+判断维保服务不适用设备采购条+区分企业内部规则vs法律强制规定</td><td class="ok">✅满分</td></tr>
+<tr><td><b>规则删除/停用受控（r50）</b></td><td>租金涨幅规则被用户自停→审计日志证实，AI不擅自改规则状态</td><td class="ok">✅</td></tr>
+</table>
+<h2>合同库</h2><table><tr><th>案例</th><th>实测详情</th><th>成绩</th></tr>
+<tr><td><b>台账CSV导出新功能（r49）</b></td><td>'下载合同台账（CSV）'按钮上线：UTF-8 BOM、名称/对手方/身份/类型/总额/状态字段齐全，Excel直接打开不乱码</td><td class="ok">✅已上线</td></tr>
+<tr><td><b>单份合同深度引用（r45 X33满分）</b></td><td>点名单份合同可完整分析内容</td><td class="ok">33s</td></tr>
+<tr><td><b>供应商合同汇总（r49 P2）</b></td><td>按对手方维度汇总33s满分</td><td class="ok">33s</td></tr>
+</table>
+<h2>用工库/模板库</h2><table><tr><th>案例</th><th>实测详情</th><th>成绩</th></tr>
+<tr><td><b>用工待办进提醒（r46修复）</b></td><td>入职档案待办自动进提醒链路</td><td class="ok">✅</td></tr>
+<tr><td><b>模板库6模板+官方示范文本（r50b）</b></td><td>详情全文+下载正常，IT类模板已补</td><td class="ok">✅</td></tr>
+</table>
+<h2>系统层</h2><table><tr><th>案例</th><th>实测详情</th><th>成绩</th></tr>
+<tr><td><b>故障文案+自救按钮（r48修复）</b></td><td>'服务暂时无法完成'不再暴露'模型API'等内部术语，新增'重试这条提问'按钮且重试有效</td><td class="ok">✅已上线</td></tr>
+<tr><td><b>404中文化（r46修复）</b></td><td>错误页全部中文</td><td class="ok">✅</td></tr>
+<tr><td><b>导出Word有效docx（r47 K6）</b></td><td>修订内容完整保留在导出件中</td><td class="ok">✅</td></tr>
+<tr><td><b>公司名称认证字段锁定（PM管控设计）</b></td><td>名称/信用代码锁死需申请变更、地址等业务字段自由编辑——分级管控正确，防合同主体乱套（对标Harvey/Ivo企业级管控）</td><td class="ok">✅设计合理</td></tr>
+</table>
+<h2>竞品对标速览（本轮深度调研）</h2>
+<table><tr><th>模块</th><th>小觅现状</th><th>竞品最强做法（可借鉴）</th></tr>
+<tr><td>审查</td><td class="ok">已达标：聚焦审查+文件上传稳定</td><td>幂律300+审查点清单、风险高中低多色高亮、签约主体司法尽调</td></tr>
+<tr><td>修订</td><td class="ok">已达标：18s编号diff+跨条款联动（超竞品）</td><td>幂律任意版本间精细对比；Spellbook Word原生track changes</td></tr>
+<tr><td>规则库</td><td class="ok">已达标：审计日志+冲突处理满分</td><td>Ivo：从历史合同自动提炼playbook+多规则合并成一条建议（国内无人做到）</td></tr>
+<tr><td>合同库</td><td>台账CSV✅ / 全景分析缺失</td><td>Ivo Intelligence：自然语言查合同组合+答案溯源到条款+自动识别当前有效版本</td></tr>
+<tr><td>提醒</td><td>部分可用（海泰到期日案例✅）</td><td>幂律MeFlow：提醒细到"还有15天到第二笔款"，点击跳合同</td></tr>
+<tr><td>问答</td><td class="ok">已达标：递进追问+矛盾纠正+诚实标注</td><td>通义法睿：类案检索+争议焦点分析（可补裁判文书引用）</td></tr>
+</table>
+<p class="meta">生成：2026-11-29 · 测试执行与文档：Hermes Agent 全自动真实账号实测</p>
+</body></html>

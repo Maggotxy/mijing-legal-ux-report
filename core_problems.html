@@ -100,4 +100,14 @@ blockquote{border-left:3px solid #cbd5e1;padding:6px 12px;color:#64748b;backgrou
 <tr><td>6</td><td class="ok">✅满分</td><td>三层递进追问（押金→矛盾前提→支付令vs起诉）</td><td>26s/21s/24s全满分：矛盾前提被识别纠正、支付令vs小额诉讼利弊分析含诉讼费/审限/异议风险，法条诚实标注"（未取得该条原文）"稳定运行</td></tr>
 <tr><td>7</td><td class="ok">✅满分</td><td>模板库详情+下载</td><td>SaaS模板全文+下载正常</td></tr>
 </table>
+<p>📑 <a href="excellent_cases.html">✅ 测试通过的优秀案例页（独立）</a> · <a href="core_problems.html">🚨 问题清单页</a></p>
+<h2>💡 已知问题的竞品标杆解法（本轮深度调研，开发修法参考）</h2>
+<table><tr><th>我们的问题</th><th>竞品标杆做法</th><th>修法建议</th></tr>
+<tr><td>合同库全景分析缺失（P2）</td><td>Ivo Intelligence：自然语言查合同组合+答案溯源到具体条款+自动识别修订/附件/当前有效版本</td><td>把全部合同作为上下文注入，问答可点名"库内合同"直接分析</td></tr>
+<tr><td>库内合同引用需"在合同库里"暗号（P2）</td><td>Ivo/Spellbook：合同库默认作为审查/问答上下文</td><td>同名/相似名合同自动匹配注入，无需用户说暗号</td></tr>
+<tr><td>到期管理断链（P2）</td><td>幂律MeFlow：提醒细到"合同XXX还有15天到第二笔款支付日期"，点击跳合同</td><td>从合同正文自动提取到期/付款节点进提醒日历</td></tr>
+<tr><td>规则冲突只报冲突（现状满分但可升级）</td><td>Ivo multi-agent：一次审查跑多playbook，重叠建议合并成每主题一条</td><td>冲突规则输出"合并后一条建议"而非并列两条</td></tr>
+<tr><td>规则库手工维护</td><td>Ivo：从企业历史合同自动提炼playbook并附来源条款引用</td><td>从合同库18份历史合同反向提炼规则候选，用户确认入库</td></tr>
+<tr><td>首页无履约待办区块（r50b P2）</td><td>幂律MeFlow法务工作报表/提醒首页化</td><td>首页加"近期到期"卡片（数据已有）</td></tr>
+</table>
 </body></html>
