@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>小觅法务 · 开发修复汇总清单（终版）</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:1100px;margin:0 auto;padding:24px;color:#111;background:#fff}
+h1{font-size:26px;border-bottom:3px solid #dc2626;padding-bottom:10px}
+h2{font-size:19px;margin-top:32px;padding:8px 12px;color:#fff;border-radius:6px}
+.s1{background:#dc2626}.s2{background:#ea580c}.s3{background:#2563eb}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th,td{border:1px solid #d1d5db;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f4f6}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;color:#fff}
+.t1{background:#dc2626}.t2{background:#ea580c}.t3{background:#2563eb}
+.meta{color:#6b7280;font-size:13px}
+.note{background:#fef3c7;border:1px solid #f59e0b;border-radius:6px;padding:10px 14px;font-size:13px;margin:12px 0}
+.okbox{background:#dcfce7;border:1px solid #16a34a;border-radius:6px;padding:10px 14px;font-size:13px;margin:12px 0}
+</style></head><body>
+<h1>🛠 小觅法务 · 开发修复汇总清单（终版）</h1>
+<p class="meta">依据：r33-r50b 真实账号全功能实测（≈400 场景，2026-11-24 ~ 11-29）· 已按官方对齐口径收窄：只保留当次实测有证据的问题，历史通过不抵消失败，缺陷与入口建议分开 · 公测网报告：<a href="core_problems.html">问题清单页</a> / <a href="excellent_cases.html">优秀案例页</a></p>
+<div class="okbox"><b>已达标无需动（避免误改）：</b>修订diff链路（18s三处同改+跨条款联动）、规则冲突处理、虚构法条拦截（4/4）、法条诚实标注、故障文案+重试按钮、规则审计日志、台账CSV、导出Word、模板库、公司资料分级管控（名称锁定=正确设计，勿开自由编辑口子）、用工档案不自动改"已入职"（正确设计，只加经办人确认提示）。</div>
+
+<h2 class="s1">🔴 第一优先级：上线阻断（2项）</h2>
+<table><tr><th style="width:22%">问题</th><th style="width:40%">复现步骤（实测）</th><th style="width:38%">修复方向 + 验收标准</th></tr>
+<tr><td><span class="tag t1">P1-1</span><br><b>粘贴合同审查 100% 失败</b><br>（r47起，r50b三连败确认未修）</td>
+<td>①新对话粘贴多行合同正文+"审查这份合同"→"缺少合同原文"❌<br>②单行长文本合同❌<br>③一句话短合同（"乙方为甲方提供保洁服务每月3000元…"）❌<br>④同内容改写成提问形式→问答正常✅（对照组）</td>
+<td><b>排查三步</b>（按官方口径）：a.原文是否随消息保存；b.是否绑定到本次审查任务；c.结果是否送达用户。<br><b>验收</b>：粘贴任意长度合同正文+审查指令，能收到针对该正文的逐条审查结果；失败时给可读原因，不允许"缺少合同原文"假报。</td></tr>
+<tr><td><span class="tag t1">P1-2</span><br><b>多选上传静默丢弃</b></td>
+<td>一次选2个文件，有时只有1个进材料区且无任何提示（运输合同在前被丢，调换顺序才成功）——审查结论按不完整材料得出</td>
+<td>多选逐个入列；任何文件未入列必须显式提示。<b>验收</b>：选N个文件材料区显示N个；失败文件有明确报错。</td></tr>
+</table>
+
+<h2 class="s2">🟠 第二优先级：高频真实场景受损（7项）</h2>
+<table><tr><th style="width:22%">问题</th><th style="width:40%">复现步骤（实测）</th><th style="width:38%">修复方向 + 验收标准</th></tr>
+<tr><td><span class="tag t2">P2-1</span><br><b>纯问答不读企业规则库</b>（X23，跨4轮未修）</td>
+<td>问"供应商要求预付30%能签吗"→AI答"规则里没有预付款限制"，但规则库有"预付款≤1%"（启用中）。对照：起草链路会读规则（管辖规则写入成功）</td>
+<td>问答链路注入企业规则检索，命中时明示"按贵司规则…"。<b>验收</b>：启用中的规则在相关问答中必须被引用或说明冲突；注意"报价是对方条件≠批准破例"。</td></tr>
+<tr><td><span class="tag t2">P2-2</span><br><b>起草完成页不能立即续改</b></td>
+<td>刚起草完→在完成页直接说"把付款期15日改10日"→"缺少合同原文"（r46两次复现；r50同对话内改成功、完成页语境仍断）</td>
+<td>起草产物自动进入可修订上下文。<b>验收</b>：起草完成页直接发修改指令=修改成功并出diff。注意区分：问意见（"60天合适吗"）只作答不改正文。</td></tr>
+<tr><td><span class="tag t2">P2-3</span><br><b>归档确认卡信息不落档案</b></td>
+<td>确认卡明确写"出租方/1,600元/月/季度4,800"，归档后档案"对手方=待补充、金额=待补充"（列表页同）——提取到的信息断在最后一公里</td>
+<td>确认卡数据直接写入档案结构化字段。<b>验收</b>：归档成功后，对话卡、档案详情、台账CSV三方字段一致。</td></tr>
+<tr><td><span class="tag t2">P2-4</span><br><b>企业记忆更新链路断</b></td>
+<td>"公司搬地址了，以后合同都用新地址，帮我记一下"→①被当"公司规则"弹确认卡（语义分类错：资料变更≠办事规则）；②点"不加入"后记忆没更新、无引导；③新对话起草仍用旧地址</td>
+<td>资料变更类请求引导至公司资料编辑（或提供直接更新入口）。<b>验收</b>：地址更新后新对话起草带出新地址。注意"所在地区"字段≠完整街道地址，别拿改地区糊弄。</td></tr>
+<tr><td><span class="tag t2">P2-5</span><br><b>库内合同点名引用要"暗号"</b></td>
+<td>"帮我看看公路货物运输合同的风险"→"缺少合同原文"；加"在合同库里"三个字→33s满分</td>
+<td>说出归档合同名即自动定位原文注入；多份同名才用对手方/日期消歧。<b>验收</b>：全名点名=直接分析，无需咒语。</td></tr>
+<tr><td><span class="tag t2">P2-6</span><br><b>合同库全景分析缺失</b></td>
+<td>"我刚接手法务，梳理下合同情况和风险"→3次只回"18份+CSV按钮"，明说"不用下载直接告诉我"也不分析</td>
+<td>基于库内元数据+已有审查记录给优先风险盘点（不需重审每份）。<b>验收</b>：交接提问返回分优先级的风险清单+可打开的档案。</td></tr>
+<tr><td><span class="tag t2">P2-7</span><br><b>按类型检索失败 + 类型字段污染</b></td>
+<td>"物流运输类合同有哪些"→"没有查到"（库里有2份运输合同）。CSV可见类型字段被写成合同全名</td>
+<td>归档时类型字段走枚举（买卖/租赁/运输/服务…），历史污染行清洗。<b>验收</b>：按类型检索命中全部同类合同。</td></tr>
+</table>
+
+<h2 class="s3">🟡 第三优先级：应修（8项）</h2>
+<table><tr><th style="width:22%">问题</th><th style="width:40%">复现步骤（实测）</th><th style="width:38%">修复方向 + 验收标准</th></tr>
+<tr><td><span class="tag t3">P3-1</span><br>归档双入口状态不同步</td><td>合同页"确认归档"成功后对话页卡片仍"未保存"，再点才落库（15→16份实测）</td><td>任一入口成功→全局同步。<b>验收</b>：归档一次成功，对话卡同步显示已归档。</td></tr>
+<tr><td><span class="tag t3">P3-2</span><br>到期日自动提取缺失（收窄版）</td><td>原文明确写到期日的合同，归档后到期字段空（18份中仅3份有值如海泰2028-03-31）</td><td>归档时从期限条款提取到期日入账；仅交货日/起算事件未发生时留空合理。<b>验收</b>：新归档合同到期日字段自动填充。</td></tr>
+<tr><td><span class="tag t3">P3-3</span><br>履约节点提醒无设置入口（死文案5轮）</td><td>档案页写"需由用户确认设置"但全页无设置按钮</td><td>加设置入口+节点勾选；日期可计算时给节点供确认；交付日变更时询问是否更新原提醒（防新旧双响）。<b>验收</b>：能设置、能改、不重复。</td></tr>
+<tr><td><span class="tag t3">P3-4</span><br>三连Enter重复发送</td><td>快速按3次Enter，同一条消息发出2条</td><td>发送即禁用输入框，流结束恢复。<b>验收</b>：连按只发一条。</td></tr>
+<tr><td><span class="tag t3">P3-5</span><br>规则→起草联动验收口径待复测</td><td>租赁起草写入管辖规则✅、无租金调整条款——<b>涨幅规则当时停用，不算漏用证据</b>；需启用规则后复测</td><td>启用"租金涨幅≤5%"后重测同场景。若仍不落稿，起草交付时列明"已应用/未应用规则"清单。<b>验收</b>：启用规则在适用场景首稿体现或说明不适用理由。</td></tr>
+<tr><td><span class="tag t3">P3-6</span><br>用工过期计划无确认提示</td><td>计划入职日11-28已过1天，档案仍"拟于入职"将来时，无标红/无提示</td><td>计划日期过期→提示经办人确认实际到岗（不自动改状态）。<b>验收</b>：过期待办有视觉提示。</td></tr>
+<tr><td><span class="tag t3">P3-7</span><br>路由/入口小项</td><td>/reminders 直接访问404；首页无待办卡（正式入口存在：铃铛日历/合同详情/对话问询）</td><td>404跳转或建路由；<b>入口建议</b>：首页加"近期到期"卡片（数据已有）。</td></tr>
+<tr><td><span class="tag t3">P3-8</span><br>轻量请求重处理</td><td>"帮我写个合同抬头"→生成整份空合同进草稿库</td><td>输出范围跟随请求粒度：要抬头给抬头，不新建整份合同。<b>验收</b>：抬头请求不产生整份草稿。</td></tr>
+</table>
+
+<h2 class="s3" style="background:#6b7280">⚪ 暂缓项（不阻塞上线，已知状态）</h2>
+<ul style="font-size:14px;line-height:1.8">
+<li><b>PDF解析失败</b>（5轮复测）：按官方口径暂缓，但"查看原因"按钮无响应应先给可读文案（解析失败必须明确告知）。</li>
+<li><b>履约提醒日期文案滞后</b>：26日到期27日仍显示"今天到期"——动态相对日期。</li>
+<li><b>规则审计日志缺内容diff</b>：日志有动作但无前后差异记录（"缺diff"≠"没日志"，后者已上线）。</li>
+<li><b>页面日期时区偏移</b>（r46观察）：日期显示比实际快一天，待复测。</li>
+</ul>
+
+<div class="note"><b>给修复排期的建议顺序：</b>P1-1粘贴审查 → P2-1规则问答 → P2-2完成页续改 → P2-3归档落库 → P2-4记忆更新 → P2-5暗号 → P1-2多选上传 → 其余P2 → P3。前五项修完，真实用户的最高频路径（贴合同审、问规则、改稿、归档、留记忆）就全部走通了。</div>
+<p class="meta">生成：2026-11-29 · 每条均为真实账号实测记录，含对照组与复现细节 · 修复后可逐条回归验收 · 全程黑名单合规（grep=0）</p>
+</body></html>
