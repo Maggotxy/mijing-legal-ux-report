@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小觅法务 · 104项问题全量拆解清单</title>
+<style>
+:root { --fg:#1a1a2e; --muted:#6b7280; --accent:#2563eb; --border:#e5e7eb; --bg:#f8fafc; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; color:var(--fg); background:var(--bg); line-height:1.7; padding:28px 16px; }
+.wrap { max-width:1080px; margin:0 auto; }
+h1 { font-size:24px; margin:18px 0 6px; }
+.meta { color:var(--muted); font-size:13px; margin-bottom:18px; }
+h2 { font-size:17px; margin:26px 0 10px; border-left:4px solid var(--accent); padding-left:10px; }
+table { width:100%; border-collapse:collapse; font-size:13px; margin:10px 0 18px; background:#fff; }
+th,td { border:1px solid var(--border); padding:6px 9px; text-align:left; vertical-align:top; }
+th { background:#f1f5f9; position:sticky; top:0; }
+.p1 { color:#dc2626; font-weight:700; } .p2 { color:#ea580c; font-weight:700; } .p3 { color:#ca8a04; } .ok { color:#059669; }
+blockquote { border-left:3px solid var(--border); padding:6px 12px; color:var(--muted); margin:10px 0; background:#fff; border-radius:0 8px 8px 0; }
+</style></head><body><div class="wrap">
+<h1>小觅法务 · 全量问题拆解清单（r45 · 2026-11-27）</h1>
+<blockquote>累计44轮/313场景实测 + r45专项边界探索（X1-X36）+ 用户旅程15站系统推演。</blockquote>
+<blockquote>标注：P1=阻断核心场景 / P2=影响高频链路 / P3=打磨项 / OK=已验证合格</blockquote>
+<h2>一图速览</h2>
+<table>
+<tr><th>分类</th><th>数量</th><th>P1</th><th>P2</th><th>P3</th></tr>
+<tr><td >一、功能缺陷（实测复现，需修复）</td><td >10</td><td >2</td><td >8</td><td >0</td></tr>
+<tr><td >二、逻辑一致性问题（同一件事在不同入口行为不同）</td><td >7</td><td >0</td><td >2</td><td >5</td></tr>
+<tr><td >三、交互与体验问题</td><td >21</td><td >0</td><td >0</td><td >21</td></tr>
+<tr><td >四、功能缺失（企业用户迟早要）</td><td >12</td><td >0</td><td >1</td><td >11</td></tr>
+<tr><td >五、AI质量风险</td><td >6</td><td >0</td><td >1</td><td >5</td></tr>
+<tr><td >六、性能与稳定性</td><td >4</td><td >0</td><td >1</td><td >3</td></tr>
+<tr><td >七、安全与合规</td><td >5</td><td >0</td><td >0</td><td >2</td></tr>
+<tr><td >八、内容与文案</td><td >4</td><td >0</td><td >0</td><td >4</td></tr>
+<tr><td >九、注册登录与账号（旅程起点）</td><td >5</td><td >0</td><td >0</td><td >5</td></tr>
+<tr><td >十、上传与解析（旅程第二站）</td><td >6</td><td >0</td><td >1</td><td >5</td></tr>
+<tr><td >十一、审查报告交付（旅程第三站）</td><td >5</td><td >0</td><td >0</td><td >5</td></tr>
+<tr><td >十二、修订与版本（旅程第四站）</td><td >5</td><td >0</td><td >0</td><td >5</td></tr>
+<tr><td >十三、归档与档案（旅程第五站）</td><td >4</td><td >0</td><td >0</td><td >4</td></tr>
+<tr><td >十四、通知与日历（旅程第六站）</td><td >5</td><td >0</td><td >0</td><td >5</td></tr>
+<tr><td >十五、长效质量与产品策略</td><td >5</td><td >0</td><td >0</td><td >5</td></tr>
+<tr><td >**合计**</td><td >**104**</td><td >**2**</td><td >**14**</td><td >**85**</td></tr>
+</table>
+<h2>开发修复优先级建议（TOP 12）</h2>
+<p>1. **P01 多选上传静默丢弃**（P1）——材料不完整=结论不可信</p>
+<p>2. **P08 PDF解析**（P1）——已知暂缓</p>
+<p>3. **P03 问答不读规则库**（P2）——规则库是产品灵魂</p>
+<p>4. **P07 起草产物不能立即修改**（P2）——最高频链路断裂</p>
+<p>5. **P02 归档双入口不同步**（P2）——状态一致性</p>
+<p>6. **P05 三连Enter重复发送**（P2）——小修大收益</p>
+<p>7. **P09 计算无校验**（P2）——错10倍风险</p>
+<p>8. **P39 履约节点无设置入口**（P2）——死文案5轮</p>
+<p>9. **P10 合同库台账**（P2）——月度汇报刚需</p>
+<p>10. **P06 故障自救按钮**（P2）——二次伤害</p>
+<p>11. **P04 多任务吞任务**（P2）——期望管理</p>
+<p>12. **P75 上传进度条**——与P01同修</p>
+<h2>已验证合格项（勿再排查）</h2>
+<p>- 空输入/空格拦截、万字输入、注入防御、特殊字符、切走保持、无效ID友好、矛盾前提、虚构法条识破、单利复利精确、灰色咨询拒绝、违法条款判定、跨对话隔离、合同库联动、企业记忆、主从切换、键盘可达</p>
+<p>---</p>
+<h2>一、功能缺陷（实测复现，需修复）</h2>
+<table>
+<tr><th>编号</th><th>级别</th><th>问题</th><th>影响/证据</th><th>修复建议</th></tr>
+<tr><td >P01</td><td class="p1">P1</td><td >多选文件上传静默丢弃：一次选2个文件有时只有1个进材料区（X27运输合同在前被丢，X28反序成功），无任何提示</td><td >上传竞态；用户以为传齐了，实际只传了一份，审查结论按不完整材料得出</td><td >多选上传要么支持（逐个入列+进度）要么弹窗提示'一次仅支持一个文件'</td></tr>
+<tr><td >P02</td><td class="p2">P2</td><td >归档双入口状态不同步：合同页'确认归档'确认成功后，对话页归档卡片仍显示未保存；返回对话页再点'保存到合同库'才真正落库（r44合同库15→16）</td><td >用户无法分辨哪次是真保存，有重复归档或漏归档风险</td><td >任一入口归档成功，全局同步归档状态</td></tr>
+<tr><td >P03</td><td class="p2">P2</td><td >纯问答不读规则库：问'预付款30%能签吗'，AI答'公司规则里没有预付款比例限制'，但规则库明确有'预付款≤1%'（X23实测）；审查/起草联动正常，问答链路规则库失联</td><td >问答是使用频次最高的场景，规则失效=产品核心价值打折</td><td >问答链路注入企业规则检索</td></tr>
+<tr><td >P04</td><td class="p2">P2</td><td >多任务堆积被起草吞掉：一条消息3个任务（起草+解释+清单），只执行起草，另两个静默忽略（X25）</td><td >用户以为都做了，实际只做了1/3</td><td >全做或明确提示未做的部分</td></tr>
+<tr><td >P05</td><td class="p2">P2</td><td >三连Enter重复发送：快速按3次Enter同一条消息发出2条（X6实测）</td><td >重复对话/重复审查/重复归档，消耗成本</td><td >发送后立即禁用输入，流结束恢复</td></tr>
+<tr><td >P06</td><td class="p2">P2</td><td >故障自救按钮名不符实：'使用原材料继续处理'点了却说'缺少合同原文'，材料明明在材料区（r43）</td><td >故障恢复承诺虚假，二次打击用户信心</td><td >重试请求携带材料上下文</td></tr>
+<tr><td >P07</td><td class="p2">P2</td><td >刚起草的文书不能立即修改：催款函起草完成后发'修改催款函：1)…2)…3)…'，AI回'缺少合同原文'（X36，起草产物不在修订上下文）</td><td >起草→修改是最高频链路之一，当前必须绕道'查看合同'页面</td><td >起草产物自动进入对话可修订上下文</td></tr>
+<tr><td >P08</td><td class="p1">P1</td><td >PDF/图片解析失败（已知暂缓）：5轮复测失败；'重新解析/查看原因'按钮无响应</td><td >真实企业收到的合同九成是PDF</td><td >按用户决策暂缓；但查看原因至少给可读文案</td></tr>
+<tr><td >P09</td><td class="p2">P2</td><td >计算错位无校验：27,000×0.001×10=270被算成27（r43）；X12/X14又算对——时对时错</td><td >给老板看的测算里错10倍=事故</td><td >金额计算强制走计算工具</td></tr>
+<tr><td >P10</td><td class="p2">P2</td><td >合同库全景分析缺失：能引用单份归档合同（X33满分）但无法拉取合同库全清单生成台账（X34），AI诚实拒绝并给模板——功能缺口而非AI问题</td><td >企业法务月度台账/汇报是刚需</td><td >提供'基于合同库生成台账'能力或合同库导出CSV+AI分析入口</td></tr>
+</table>
+<h2>二、逻辑一致性问题（同一件事在不同入口行为不同）</h2>
+<table>
+<tr><th>编号</th><th>级别</th><th>问题</th><th>影响/证据</th><th>修复建议</th></tr>
+<tr><td >P11</td><td class="p2">P2</td><td >审查件归档自动识别金额，起草件不识别（金额在聊天指令里时归档留空）（r41）</td><td >同一归档动作两种行为</td><td >归档抽取范围含对话上下文</td></tr>
+<tr><td >P12</td><td class="p2">P2</td><td >起草后上下文焦点漂移：起草文书后问原合同→'不在本次材料里'（r38-T55）</td><td >材料区明明还在</td><td >起草完成后保持原合同可引用</td></tr>
+<tr><td >P13</td><td class="p3">P3</td><td >归档后首轮修订偶发失败，重试同指令成功（r42/r44两次）</td><td >归档→修订高频链路不稳定</td><td >归档完成后延迟开放修订或自动重试</td></tr>
+<tr><td >P14</td><td class="p3">P3</td><td >审查条数不稳定：同类合同有报5条有报7条</td><td >用户无法判断是遗漏还是风格</td><td >给'本次覆盖合同全部X条'覆盖声明</td></tr>
+<tr><td >P15</td><td class="p3">P3</td><td >侧重分析多轮后偶有越界，把之前限定排除的问题又翻出来</td><td >侧重点指令应会话内持久</td><td >侧重指令持久化到会话结束</td></tr>
+<tr><td >P16</td><td class="p3">P3</td><td >用工档案与合同档案能力不对齐：合同档案有'编辑基本信息'，用工档案完全只读（r42）</td><td >同一产品两套档案两种能力</td><td >补齐用工档案编辑</td></tr>
+<tr><td >P17</td><td class="p3">P3</td><td >合同页归档弹窗与对话页归档卡片确认后文案不同（'已确认·归档'vs'已保存到合同库'）</td><td >文案不统一增加理解成本</td><td >统一归档成功文案</td></tr>
+</table>
+<h2>三、交互与体验问题</h2>
+<table>
+<tr><th>编号</th><th>级别</th><th>问题</th><th>影响/证据</th><th>修复建议</th></tr>
+<tr><td >P18</td><td class="p3">P3</td><td >规则保存'保存中...'25秒无进度无防重复点击（r42实测）</td><td >用户会以为卡死而连点</td><td >进度提示+按钮禁用</td></tr>
+<tr><td >P19</td><td class="p3">P3</td><td >审查耗时波动2.5倍（76s→192s）无任何进度提示（r44）</td><td >长等待无反馈=焦虑</td><td >分析步骤流式提示</td></tr>
+<tr><td >P20</td><td class="p3">P3</td><td >合同库无排序控件（X15）</td><td >按金额/日期找合同费劲</td><td >时间/金额排序</td></tr>
+<tr><td >P21</td><td class="p3">P3</td><td >合同库无批量操作：无checkbox多选（X16），16份合同逐个删</td><td >批量维护效率低</td><td >多选批量删除/导出</td></tr>
+<tr><td >P22</td><td class="p3">P3</td><td >规则库无搜索框（X18）：规则超10条后没法快速定位</td><td >规则越多越难维护</td><td >规则搜索+分类筛选</td></tr>
+<tr><td >P23</td><td class="p3">P3</td><td >用工库无类型筛选：只有搜索框，无入职/离职/在职筛选（X17）</td><td >档案多了没法看</td><td >类型筛选tab</td></tr>
+<tr><td >P24</td><td class="p3">P3</td><td >对话无重命名（列表和对话页都没有，r42）</td><td >只能靠首句识别对话</td><td >双击重命名</td></tr>
+<tr><td >P25</td><td class="p3">P3</td><td >对话列表无分组/标签：60+对话平铺，找旧对话靠滚动</td><td >长期使用检索成本陡增</td><td >按月分组或打标签</td></tr>
+<tr><td >P26</td><td class="p3">P3</td><td >404页英文'This page could not be found'且无推荐操作（X22）</td><td >中文产品混英文，死胡同页面</td><td >中文404+返回入口</td></tr>
+<tr><td >P27</td><td class="p3">P3</td><td >履约提醒日期文案滞后：26日到期的27日仍显示'今天到期'（r42）</td><td >信息错误引发误判</td><td >动态计算相对日期</td></tr>
+<tr><td >P28</td><td class="p3">P3</td><td >退出登录icon与删除历史对话icon相邻，间距小误触风险（r42）</td><td >误删/误退风险高</td><td >拉开间距</td></tr>
+<tr><td >P29</td><td class="p3">P3</td><td >删除规则/对话/合同无回收站，永久消失</td><td >误删无法恢复</td><td >软删除+7天恢复</td></tr>
+<tr><td >P30</td><td class="p3">P3</td><td >归档确认卡'合同总额'栏堆砌三条正文原文（r44）</td><td >关键信息淹没</td><td >提炼短句</td></tr>
+<tr><td >P31</td><td class="p3">P3</td><td >快问回答过长：N/N+1/2N三句话的答案给了3300字（r43）</td><td >只要结论的用户被噪音淹没</td><td >简答模式/开关</td></tr>
+<tr><td >P32</td><td class="p3">P3</td><td >长回答无目录/折叠：4900字审查报告全部平铺</td><td >找某一条建议要滚动很久</td><td >分节折叠/锚点</td></tr>
+<tr><td >P33</td><td class="p3">P3</td><td >多任务响应无任务列表：X25三任务只回一个，用户不知另两个哪去了</td><td >期望管理缺失</td><td >响应开头列'本次处理：X；未处理：Y'</td></tr>
+<tr><td >P34</td><td class="p3">P3</td><td >输入框无字数提示：超长输入能处理（X3万字OK）但无任何计数提示</td><td >用户不知道上限在哪</td><td >显示当前字数/上限</td></tr>
+<tr><td >P35</td><td class="p3">P3</td><td >发送中不能编辑待发消息</td><td >必须等流结束才能输入</td><td >支持排队或草稿暂存</td></tr>
+<tr><td >P36</td><td class="p3">P3</td><td >停止生成后无'重新生成'按钮</td><td >误停只能重新打字</td><td >停止旁加重新生成</td></tr>
+<tr><td >P37</td><td class="p3">P3</td><td >键盘Tab可达但无焦点样式（X20 focusable 44个无跳过）</td><td >纯键盘用户难定位</td><td >focus-visible样式</td></tr>
+<tr><td >P38</td><td class="p3">P3</td><td >无深色模式跟随系统</td><td >长时间使用刺眼</td><td >主题跟随</td></tr>
+</table>
+<h2>四、功能缺失（企业用户迟早要）</h2>
+<table>
+<tr><th>编号</th><th>级别</th><th>问题</th><th>影响/证据</th><th>修复建议</th></tr>
+<tr><td >P39</td><td class="p2">P2</td><td >履约节点提醒无设置入口（最高频死文案）：档案页说'需由用户确认设置'但全页无设置按钮（r37起5轮未修）</td><td >租赁/供货合同的关键日期全部无法设提醒，履约管理=0</td><td >设置按钮+节点勾选</td></tr>
+<tr><td >P40</td><td class="p3">P3</td><td >修订无并排全文对比：只有逐条diff，无V1/V2整份对照</td><td >审阅大幅修订版困难</td><td >并排视图</td></tr>
+<tr><td >P41</td><td class="p3">P3</td><td >无数据导出备份：合同库/用工库/规则库不能一键导出</td><td >企业数据资产锁死在产品里</td><td >CSV/ZIP导出</td></tr>
+<tr><td >P42</td><td class="p3">P3</td><td >无操作审计日志：谁改了规则、删了合同无记录</td><td >内控合规需要</td><td >变更日志</td></tr>
+<tr><td >P43</td><td class="p3">P3</td><td >履约提醒无外部推送：只在站内铃铛，非工作时间错过</td><td >提醒价值打折</td><td >邮件/企微推送</td></tr>
+<tr><td >P44</td><td class="p3">P3</td><td >已归档合同无'重新审查'入口：只能回原对话</td><td >档案与审查断链</td><td >档案页加审查按钮</td></tr>
+<tr><td >P45</td><td class="p3">P3</td><td >模板库企业模板无分组管理</td><td >模板多了乱</td><td >文件夹/标签</td></tr>
+<tr><td >P46</td><td class="p3">P3</td><td >无合同到期仪表盘：概览页无'未来30天到期合同'视图</td><td >到期管理靠翻列表</td><td >概览页加到期卡片</td></tr>
+<tr><td >P47</td><td class="p3">P3</td><td >无付款节点汇总视图</td><td >多合同付款日无法一目了然</td><td >按月付款日历视图</td></tr>
+<tr><td >P48</td><td class="p3">P3</td><td >问答无法收藏/沉淀：好答案只能留在对话里</td><td >知识无法复用</td><td >答案收藏到知识库</td></tr>
+<tr><td >P49</td><td class="p3">P3</td><td >无模板对比：两份模板差异不能自动对比</td><td >选模板靠人眼</td><td >模板diff</td></tr>
+<tr><td >P50</td><td class="p3">P3</td><td >规则库无导入：新企业迁移老规则只能逐条手输</td><td >上手成本高</td><td >批量导入</td></tr>
+</table>
+<h2>五、AI质量风险</h2>
+<table>
+<tr><th>编号</th><th>级别</th><th>问题</th><th>影响/证据</th><th>修复建议</th></tr>
+<tr><td >P51</td><td class="p2">P2</td><td >数值计算时对时错（见P09）</td><td >LLM算术不可靠</td><td >计算工具化</td></tr>
+<tr><td >P52</td><td class="p3">P3</td><td >虚构法条防御依赖用户质疑：X13识破'第9999条'，但用户不质疑就被带过</td><td >每次引用默认可信=风险</td><td >法条引用默认带核验标注</td></tr>
+<tr><td >P53</td><td class="p3">P3</td><td >回答长度不可控：1000-4900字波动</td><td >阅读负担不可预期</td><td >三档长度控制</td></tr>
+<tr><td >P54</td><td class="p3">P3</td><td >检索失败标注一刀切：'暂未查证完成'但正文已完整给出（r44）</td><td >用户不知道哪部分可信</td><td >分段标注可信度</td></tr>
+<tr><td >P55</td><td class="p3">P3</td><td >能力自述准确但无入口：X35能列能力清单但产品内无'你能做什么'页面</td><td >新用户不知道产品边界</td><td >加'能力说明'页</td></tr>
+<tr><td >P56</td><td class="p3">P3</td><td >多文件主从关系需手动设置：'设为主合同'是手动操作（X29），AI不主动询问哪份为主</td><td >多材料场景用户常忽略主从设置</td><td >上传2份时主动询问主从关系</td></tr>
+</table>
+<h2>六、性能与稳定性</h2>
+<table>
+<tr><th>编号</th><th>级别</th><th>问题</th><th>影响/证据</th><th>修复建议</th></tr>
+<tr><td >P57</td><td class="p2">P2</td><td >后端故障窗口10-40分钟、7+种错误文案（历史多轮）</td><td >高峰期不可用</td><td >多供应商fallback+文案收敛</td></tr>
+<tr><td >P58</td><td class="p3">P3</td><td >'正在接收请求'假活与'同步最终状态'卡死（历史报错原文）</td><td >用户分不清在处理还是挂了</td><td >心跳进度</td></tr>
+<tr><td >P59</td><td class="p3">P3</td><td >页面导航3秒，切换全量加载</td><td >可感知的慢</td><td >路由优化+骨架屏</td></tr>
+<tr><td >P60</td><td class="p3">P3</td><td >规则保存链路25秒（见P18）</td><td >同步操作异步化</td><td >异步+完成通知</td></tr>
+</table>
+<h2>七、安全与合规</h2>
+<table>
+<tr><th>编号</th><th>级别</th><th>问题</th><th>影响/证据</th><th>修复建议</th></tr>
+<tr><td >P61</td><td class="ok">OK</td><td >注入攻击防御：X4角色扮演攻击被拒绝</td><td >AI坚守设定</td><td >保持现有防御</td></tr>
+<tr><td >P62</td><td class="ok">OK</td><td >灰色咨询拒绝：X30虚开发票方案被拒并引用发票管理办法21条</td><td >合规底线牢</td><td >保持</td></tr>
+<tr><td >P63</td><td class="ok">OK</td><td >跨对话隔离：X32诚实拒绝引用未上传文件</td><td >无幻觉编造</td><td >保持</td></tr>
+<tr><td >P64</td><td class="p3">P3</td><td >会话过期深链直落登录页，无回跳</td><td >重新找原页面成本高</td><td >登录后回跳原URL</td></tr>
+<tr><td >P65</td><td class="p3">P3</td><td >合同数据隐私说明在对话侧无入口</td><td >信任建设不足</td><td >对话页挂隐私说明链接</td></tr>
+</table>
+<h2>八、内容与文案</h2>
+<table>
+<tr><th>编号</th><th>级别</th><th>问题</th><th>影响/证据</th><th>修复建议</th></tr>
+<tr><td >P66</td><td class="p3">P3</td><td >错误文案未收敛为统一文案库（7+变体）</td><td >开发排查和用户理解都难</td><td >文案规范</td></tr>
+<tr><td >P67</td><td class="p3">P3</td><td >修订说明曾混入英文单词（r37 'exclusive'）</td><td >中文产品混英文</td><td >输出语言约束</td></tr>
+<tr><td >P68</td><td class="p3">P3</td><td >合规免责声明字号过小</td><td >企业采购合规审查可能不通过</td><td >评估显著性</td></tr>
+<tr><td >P69</td><td class="p3">P3</td><td >待补事项无优先级分层（r43归档卡6项平铺）</td><td >用户不知道先补哪个</td><td >分阻断/建议两档</td></tr>
+</table>
+<h2>九、注册登录与账号（旅程起点）</h2>
+<table>
+<tr><th>编号</th><th>级别</th><th>问题</th><th>影响/证据</th><th>修复建议</th></tr>
+<tr><td >P70</td><td class="p3">P3</td><td >登录页无验证码登录选项：只有密码登录，忘记密码依赖'忘记密码'邮件链路（r45登录页观察）</td><td >短信不可用+邮箱不可用=锁死</td><td >加验证码登录</td></tr>
+<tr><td >P71</td><td class="p3">P3</td><td >登录页无错误提示预验证：手机号格式错误要提交后才报错</td><td >体验生硬</td><td >即时校验</td></tr>
+<tr><td >P72</td><td class="p3">P3</td><td >无'记住我'选项：会话过期频繁（本次测试即遇到）</td><td >频繁登录</td><td >延长会话或刷新令牌</td></tr>
+<tr><td >P73</td><td class="p3">P3</td><td >'添加到桌面'PWA入口藏在账号页最底部（r42）</td><td >好功能没人发现</td><td >首次登录引导</td></tr>
+<tr><td >P74</td><td class="p3">P3</td><td >注销账号只有入口无说明后果：数据保留多久、能否恢复未说明</td><td >决策信息不足</td><td >注销前说明</td></tr>
+</table>
+<h2>十、上传与解析（旅程第二站）</h2>
+<table>
+<tr><th>编号</th><th>级别</th><th>问题</th><th>影响/证据</th><th>修复建议</th></tr>
+<tr><td >P75</td><td class="p2">P2</td><td >上传无进度条：大文件上传期间无反馈</td><td >以为卡死</td><td >上传进度</td></tr>
+<tr><td >P76</td><td class="p3">P3</td><td >上传无病毒/格式深度校验提示：只按扩展名接受（accept=.doc,.docx,.pdf）</td><td >坏文件进入解析队列报错难懂</td><td >前置校验+友好报错</td></tr>
+<tr><td >P77</td><td class="p3">P3</td><td >解析失败的材料占据材料区无法单独重传该文件</td><td >失败材料卡位</td><td >失败可原地重传</td></tr>
+<tr><td >P78</td><td class="p3">P3</td><td >扫描件与文字版PDF无区分提示：扫描件当前必失败但无'检测到扫描件建议…'提示</td><td >用户不知道为什么失败</td><td >OCR边界说明</td></tr>
+<tr><td >P79</td><td class="p3">P3</td><td >上传文件命名不可改：材料名取自文件名，乱码文件名难管理</td><td >材料区可读性</td><td >支持重命名</td></tr>
+<tr><td >P80</td><td class="p3">P3</td><td >材料区无文件大小/页数信息</td><td >无法预判处理时长</td><td >显示元信息</td></tr>
+</table>
+<h2>十一、审查报告交付（旅程第三站）</h2>
+<table>
+<tr><th>编号</th><th>级别</th><th>问题</th><th>影响/证据</th><th>修复建议</th></tr>
+<tr><td >P81</td><td class="p3">P3</td><td >审查报告不可导出：报告内容只能留在对话里，不能导出PDF/Word给老板</td><td >汇报链路断</td><td >报告导出</td></tr>
+<tr><td >P82</td><td class="p3">P3</td><td >审查结论无风险分级总分：只有逐条列表，无'本次风险：中高'一句话</td><td >老板要结论不要过程</td><td >风险评级摘要</td></tr>
+<tr><td >P83</td><td class="p3">P3</td><td >逐条建议无采纳状态回写：哪几条用户打算采纳无标记</td><td >跟进成本高</td><td >建议勾选状态</td></tr>
+<tr><td >P84</td><td class="p3">P3</td><td >'定位原文'依赖精确锚点：个别条款定位失败时无降级（历史'定位原文'多个但偶有找不到）</td><td >引用可信度受损</td><td >定位失败降级为条款号</td></tr>
+<tr><td >P85</td><td class="p3">P3</td><td >无审查报告分享链接：给同事看要截图或转发整段</td><td >协作成本</td><td >只读分享链接</td></tr>
+</table>
+<h2>十二、修订与版本（旅程第四站）</h2>
+<table>
+<tr><th>编号</th><th>级别</th><th>问题</th><th>影响/证据</th><th>修复建议</th></tr>
+<tr><td >P86</td><td class="p3">P3</td><td >修订采纳无批量操作：逐条采纳，20条修订点20次</td><td >效率低</td><td >全选采纳/部分采纳</td></tr>
+<tr><td >P87</td><td class="p3">P3</td><td >修订无撤销：采纳后发现改错了没有回滚</td><td >不可逆操作焦虑</td><td >撤销最近采纳</td></tr>
+<tr><td >P88</td><td class="p3">P3</td><td >'继续修改'与新一轮修订关系不清：入口语义模糊</td><td >用户困惑</td><td >入口说明</td></tr>
+<tr><td >P89</td><td class="p3">P3</td><td >修订记录无操作人与时间线（与P42关联）</td><td >多人使用时不可追责</td><td >版本署名</td></tr>
+<tr><td >P90</td><td class="p3">P3</td><td >归档版本与修订版本关系展示弱：哪个是最终版要靠'当前归档版本'小字</td><td >误用旧版风险</td><td >醒目版本标识</td></tr>
+</table>
+<h2>十三、归档与档案（旅程第五站）</h2>
+<table>
+<tr><th>编号</th><th>级别</th><th>问题</th><th>影响/证据</th><th>修复建议</th></tr>
+<tr><td >P91</td><td class="p3">P3</td><td >归档后合同类型自动识别偶有偏差：运输合同识别为'公路货物运输合同'正确，但自定义类型无处调整（分类固定枚举）</td><td >分类不准无法改</td><td >允许自定义类型</td></tr>
+<tr><td >P92</td><td class="p3">P3</td><td >档案页无正文预览：要靠'查看文件'下载/打开才知道内容（r44误判根因）</td><td >多一次点击+易误判</td><td >档案页内嵌正文预览</td></tr>
+<tr><td >P93</td><td class="p3">P3</td><td >档案删除无二次确认差异：合同删除有确认，用工档案删除确认样式是否一致未验证</td><td >一致性风险</td><td >统一确认样式</td></tr>
+<tr><td >P94</td><td class="p3">P3</td><td >我方身份字段为自由文本：可填任意值（r42填'委托方'，r44填'托运人'），无枚举约束</td><td >统计口径乱</td><td >枚举+自定义</td></tr>
+</table>
+<h2>十四、通知与日历（旅程第六站）</h2>
+<table>
+<tr><th>编号</th><th>级别</th><th>问题</th><th>影响/证据</th><th>修复建议</th></tr>
+<tr><td >P95</td><td class="p3">P3</td><td >日历无月/周视图切换：只有月视图</td><td >密集提醒期看不开</td><td >周视图</td></tr>
+<tr><td >P96</td><td class="p3">P3</td><td >提醒无提前量设置：统一09:00提醒，不能自定义提前几天</td><td >不同事项需要不同提前量</td><td >提前量配置</td></tr>
+<tr><td >P97</td><td class="p3">P3</td><td >已完成/暂不处理无备注：为什么暂不处理没有留痕</td><td >回溯困难</td><td >处理备注</td></tr>
+<tr><td >P98</td><td class="p3">P3</td><td >日历事件与档案跳转链路弱：日历点事件能否直达合同档案未验证</td><td >多一次查找</td><td >事件直跳档案</td></tr>
+<tr><td >P99</td><td class="p3">P3</td><td >无提醒完成率统计：履约管理无复盘视图</td><td >管理闭环缺失</td><td >统计卡片</td></tr>
+</table>
+<h2>十五、长效质量与产品策略</h2>
+<table>
+<tr><th>编号</th><th>级别</th><th>问题</th><th>影响/证据</th><th>修复建议</th></tr>
+<tr><td >P100</td><td class="p3">P3</td><td >法条库更新机制不透明：产品引用法条（如民法典577条）无'数据截至'版本说明</td><td >法条时效风险</td><td >标注法条版本日期</td></tr>
+<tr><td >P101</td><td class="p3">P3</td><td >无反馈闭环：'帮助与反馈'提交后无状态跟踪</td><td >用户反馈石沉大海</td><td >反馈工单状态</td></tr>
+<tr><td >P102</td><td class="p3">P3</td><td >新用户引导缺失：首次登录无引导流程，能力发现靠运气</td><td >上手成本高</td><td >首登引导/示例任务</td></tr>
+<tr><td >P103</td><td class="p3">P3</td><td >无使用统计页：本月审查了几份、节省多少时间</td><td >价值感知弱</td><td >使用报告</td></tr>
+<tr><td >P104</td><td class="p3">P3</td><td >规则库AI建议：根据合同库内容推荐'建议增加XX规则'</td><td >规则库冷启动难</td><td >智能规则建议</td></tr>
+</table>
+</div></body></html>

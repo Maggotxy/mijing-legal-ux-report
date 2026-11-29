@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>r47 真实用户场景测试报告</title>
+<style>
+body{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;max-width:960px;margin:0 auto;padding:24px;line-height:1.7;color:var(--foreground,#1a1a1a);background:var(--card,#fff)}
+h1{font-size:22px;border-bottom:2px solid var(--accent,#f97316);padding-bottom:8px}
+h2{font-size:17px;margin-top:28px;color:#c2410c}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+th{background:var(--muted,#f5f5f4);text-align:left;padding:8px;border:1px solid var(--border,#e7e5e4)}
+td{padding:8px;border:1px solid var(--border,#e7e5e4);vertical-align:top}
+.p1{color:#dc2626;font-weight:700}.p2{color:#ea580c;font-weight:700}.ok{color:#16a34a;font-weight:700}
+.scenario{background:var(--muted,#fafaf9);border-left:4px solid var(--accent,#f97316);padding:10px 14px;margin:10px 0;font-size:14px}
+.warn{background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:12px 16px;margin:14px 0}
+.good{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px 16px;margin:14px 0}
+.meta{color:var(--muted-foreground,#78716c);font-size:13px}
+</style></head><body>
+<h1>🔍 r47 · 真实用户场景测试报告</h1>
+<p class="meta">2026-11-28 · 测法：只模拟真实用户会自然做的事——收到合同粘贴进来、一句话问"能不能签"、看完追问一句、导出Word发对方。不构造任何拼接场景。</p>
+
+<div class="warn">
+<b>🚨 P1 · 最高优先：直接粘贴合同正文审查失败（7/8次稳定复现）</b><br>
+真实用户最高频的动作：对方微信发来合同 → 复制 → 粘贴进对话框 → 发送。当前结果：AI 回"缺少合同原文，请上传或粘贴合同正文"——合同全文就在消息里。<br><br>
+<b>复现矩阵：</b>多行正文❌、纯正文无指令❌、"审查："前缀❌、"帮我看看"❌、单行长文❌、全新对话❌；仅一次短文本概述侥幸成功；<b>上传 docx 文件路径完全正常</b>（对照证明不是全局故障，是消息内粘贴文本的识别层坏了）。<br><br>
+<b>用户视角的灾难：</b>想审查就得先把合同存成 Word 再上传——多一步，大多数用户不会做或不知道，直接放弃。<br>
+<b>修法：</b>恢复消息内粘贴文本→材料识别链路（r43 曾修复过 T61/T62，疑似改版回归）。
+</div>
+
+<h2>新发现（P2 × 2）</h2>
+<table>
+<tr><th>#</th><th>级别</th><th>问题</th><th>实测证据</th><th>修法</th></tr>
+<tr><td>1</td><td class="p2">P2</td><td>故障文案暴露内部术语</td><td>"模型 API 未接受本次请求，请联系管理员检查服务配置"——企业法务用户不知道什么是 API、管理员、服务配置</td><td>对外文案统一为"服务繁忙，请稍后重试"；内部报错只进日志</td></tr>
+<tr><td>2</td><td class="p2">P2</td><td>"使用原材料继续处理"按钮复读旧答案</td><td>追问失败后点此按钮 → 把上一轮回答原样重复一遍，追问根本没被处理。用户会误以为问题已回答</td><td>该按钮应携带用户最后一条消息重新处理，而不是重复输出旧结果</td></tr>
+</table>
+
+<h2>✅ 合格项（按真实场景验证，别动）</h2>
+<table>
+<tr><th>场景</th><th>用户实际会说的原话</th><th>结果</th></tr>
+<tr><td>一句话问审查</td><td>"对方合同写'货到验收合格后90天付款'，能签吗？"</td><td class="ok">满分：中小企业款项支付条例9/10条 + 验收期限锁定改法</td></tr>
+<tr><td>用工难题</td><td>"试用期最后一天辞退，要补偿吗？怎么不被告？"</td><td class="ok">满分：39条1项 vs 40条区分 + 录用条件举证清单</td></tr>
+<tr><td>生活化提问</td><td>"水管冻裂了租客要房东赔，责任怎么分？"</td><td class="ok">不拒答，729条+过错/维修义务两分法</td></tr>
+<tr><td>自然追问</td><td>"那合同写了租客负责维修，房东就完全不用管了？"</td><td class="ok">731条+506条免责无效，比首轮还深入</td></tr>
+<tr><td>导出发对方</td><td>档案页点"导出 Word"</td><td class="ok">docx 有效、修订内容在、无旧版残留</td></tr>
+<tr><td>上传+指令审查</td><td>上传 docx 后"帮我审查，重点看时效"</td><td class="ok">90s 逐条定位原文</td></tr>
+</table>
+
+<div class="good">
+<b>给开发的一句话总结：</b>AI 能力层（法条准确度、场景理解、追问深度）已经相当好——所有自然问答全部满分；当前拉低体验的全是<b>工程链路问题</b>：粘贴审查失效（P1）、故障文案暴露术语、自救按钮行为错误。修这三个，用户感知会立刻上一个台阶。
+</div>
+</body></html>
