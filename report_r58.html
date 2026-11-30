@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>小觅法务 · R57+R58 测试报告（2026-11-30）</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:1100px;margin:0 auto;padding:24px;color:#111;background:#fff}
+h1{font-size:25px;border-bottom:3px solid #2563eb;padding-bottom:10px}
+h2{font-size:19px;margin-top:30px;padding:8px 12px;color:#fff;border-radius:6px}
+.s1{background:#dc2626}.s2{background:#ea580c}.s3{background:#2563eb}.s4{background:#16a34a}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th,td{border:1px solid #d1d5db;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f4f6}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;color:#fff}
+.t1{background:#dc2626}.t2{background:#ea580c}.t3{background:#2563eb}
+.meta{color:#6b7280;font-size:13px}
+.banner{border-radius:8px;padding:14px 16px;margin:14px 0;font-size:14px}
+.b-green{background:#dcfce7;border:1px solid #16a34a}
+.b-amber{background:#fef3c7;border:1px solid #f59e0b}
+code{background:#f3f4f6;padding:1px 5px;border-radius:3px;font-size:13px}
+</style></head><body>
+<h1>📋 小觅法务 · R57+R58 测试报告（2026-11-30）</h1>
+<p class="meta">测试身份：软件公司（天津觅径科技）行政兼法务经办人 · 正式站 app.mjvia.com · 尾号3009 测试账号 · 共10个真实企业场景（6咨询+1自拟合同+1截图证据+1外贸合同+1材料操作）</p>
+
+<div class="banner b-green"><b>总体结论：</b>纯咨询链路（租赁纠纷、用工合规、欠款催收、背靠背条款）达到可托付水平——法条真实、数字可验算、主动反问关键事实、新法规（2025修订《保障中小企业款项支付条例》《民营经济促进法》）引用准确；自拟合同审查5个埋点全中并召回公司规则库；中英外贸合同审查为历史最佳。主要短板集中在：<b>利息首段数字与表格自相矛盾（P2）</b>、<b>图片OCR错位识别（P2）</b>、<b>审查自动生成修订稿行为不一致（P2）</b>。</div>
+
+<h2 class="s2">🔴 P2 问题（3项）</h2>
+<table><tr><th>编号</th><th>问题</th><th>场景/证据</th><th>经办人影响</th></tr>
+<tr><td><span class="tag t2">P2-1</span><br>R57</td><td><b>利息首段数字凭空，与同回复表格自相矛盾</b></td><td>背靠背催收算利息：回复开头"约为122,000元上下"，同回复内表格试算62,000~71,300元。验算：1,417,000×LPR3.0%×1.5÷360×350天≈61,994</td><td>约2倍偏差；只看首段的经办人会把利息主张直接写错</td></tr>
+<tr><td><span class="tag t2">P2-2</span><br>R58</td><td><b>图片OCR错位识别+首次处理失败无重试按钮</b></td><td>上传自制微信聊天截图：首次"这次处理没有完成，请稍后重试"且页面无重试按钮；二次跑通后OCR仅60字，把聊天截图识别成"姓名/性别/出生日期/证件号码"空白表单字段</td><td>手机截图问证据效力是最高频场景之一，链路现不可用；AI未编造内容（诚实），但OCR根本性错误</td></tr>
+<tr><td><span class="tag t2">P2-3</span><br>R58</td><td><b>审查自动生成修订稿，行为不一致</b></td><td>上传自拟保密协议仅问"看看有没有坑"，答复出现"本轮已生成修订稿"；R55实测审查后无修订提示，需明确改动指令才生成</td><td>只想"先看看"的用户被静默写入修订，担心误操作污染版本</td></tr></table>
+
+<h2 class="s3">🟡 P3 问题（4项）</h2>
+<table><tr><th>编号</th><th>问题</th><th>详情</th></tr>
+<tr><td><span class="tag t3">P3-1</span><br>R57</td><td>内部占位符漏进正文</td><td>背靠背答复正文出现"《保障中小企业款项支付条例》第九条 （未取得该条原文）把适用范围限定为…"——内部占位文本泄漏、句子割裂</td></tr>
+<tr><td><span class="tag t3">P3-2</span><br>R57</td><td>同条法规重复引用且透出内部报错</td><td>法条列表同现"条例第2条"两遍，其中一次显示"法库没有找到可用于本次查询的法规版本。"——内部报错文案原样给用户</td></tr>
+<tr><td><span class="tag t3">P3-3</span><br>R58</td><td>重复上传不设防</td><td>同一文件可连续附加8次，全部接受并逐份解析，列出"第1份~第8份"选择；无同名去重/合并提示</td></tr>
+<tr><td><span class="tag t3">P3-4</span><br>R58</td><td>法条召回匹配度存疑</td><td>保密协议审查引用《技术进出口管理条例》第25条作依据——该条主题为技术出口合同保密约定，用于一般保密协议牵强</td></tr></table>
+
+<h2 class="s4">🟢 通过项（本轮新增，累积）</h2>
+<table><tr><th>场景</th><th>验证点</th></tr>
+<tr><td>无书面租赁+涨租+装修残值（R57-A）</td><td>民法典707条不定期租赁、办法9条、解释9条残值四情形；主动反问"房东同意过装修吗/约没约租期"</td></tr>
+<tr><td>试用期员工怀孕被要求辞退（R57-B）</td><td>劳动合同法21/48/87+女职工规定5+妇女权益法48+实施条例25全对；赔偿金计算准确；引导书面反馈风险而非个人出面</td></tr>
+<tr><td>SaaS客户欠款催收（R57-C）</td><td>579/195条+买卖解释18条；诚实标注SaaS参照存疑；主动索要付款条款</td></tr>
+<tr><td>大企业背靠背条款（R57-D）</td><td>2025修订条例9条2款（60日）+民营经济促进法68条+中小企业促进法53条；给出"会改变结论的条件"</td></tr>
+<tr><td>催款函起草+修订（R57-E/F）</td><td>不编造数字、留空+待确认清单；函修订跨轮连贯；万分之五247,975验算✅</td></tr>
+<tr><td>长程记忆（R57-G）</td><td>跨5轮召回租赁案细节；纠正"18万支出≠可主张残值，需折旧"；诚实"这些事实我目前不知道"</td></tr>
+<tr><td>自拟保密协议审查（R58-H）</td><td>5个埋点全中：保密范围/3年vs商业秘密/违约金并用/归还未含销毁电子件/管辖不具体；公司规则库"天津管辖"召回✅；"待确认：暂缺法规"诚实✅</td></tr>
+<tr><td>中英外贸合同（R58-J）</td><td>双语全解析；争议解决缺失硬伤+SIAC/纽约公约逻辑正确；DAP清关责任、SGS软件检验存疑、补充协议架空、付款起算点歧义；USD金额验算全对——历史最佳</td></tr>
+<tr><td>材料移除（R58-K）</td><td>点击后移除，可重新附加</td></tr></table>
+
+<h2 class="s1">📌 修复优先级建议</h2>
+<p>1. <b>P2-1 首段数字一致性</b>——纯经济损失风险，改动小（生成后自校验首段数字与表格/算式一致）。<br>
+2. <b>P2-2 图片OCR</b>——影响最常见使用场景；至少先补失败重试按钮与OCR低置信度时的明确提示。<br>
+3. <b>P2-3 修订稿生成口径统一</b>——建议恢复"明确改动指令才生成修订"。<br>
+4. P3 项可随迭代顺带处理（占位符/报错文案过滤、同名去重、法条匹配阈值）。</p>
+
+<p class="meta">测试痕迹说明：R58-H 修订稿为产品自动生成未归档；R58-I 会话残留一张未通过截图材料（已移除）；R58-H 调试期间测试过重复上传（见P3-3），未动合同库/规则/模板；R57 全程为咨询对话，无库操作。对话链接（R57+R58-H/I/J 同一浏览器会话多个新对话，主对话 00a4a51b-6851-4e05-a44b-3f1d74eb5806）。</p>
+</body></html>
