@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>小觅法务 · R57-R61 五轮报告（2026-11-30）</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:1100px;margin:0 auto;padding:24px;color:#111;background:#fff}
+h1{font-size:25px;border-bottom:3px solid #2563eb;padding-bottom:10px}
+h2{font-size:19px;margin-top:30px;padding:8px 12px;color:#fff;border-radius:6px}
+.s1{background:#dc2626}.s2{background:#ea580c}.s3{background:#2563eb}.s4{background:#16a34a}.s5{background:#7c3aed}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th,td{border:1px solid #d1d5db;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f4f6}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;color:#fff}
+.t2{background:#ea580c}.t3{background:#2563eb}
+.meta{color:#6b7280;font-size:13px}
+.banner{border-radius:8px;padding:14px 16px;margin:14px 0;font-size:14px}
+.b-green{background:#dcfce7;border:1px solid #16a34a}
+.b-amber{background:#fef3c7;border:1px solid #f59e0b}
+.b-purple{background:#ede9fe;border:1px solid #7c3aed}
+</style></head><body>
+<h1>📋 小觅法务 · R57–R61 五轮测试报告（2026-11-30）</h1>
+<p class="meta">五轮连续测试：R57 真实企业咨询全流程（10场景） · R58 深度完善（自拟合同/截图证据/外贸合同） · R59 协作边界（立场切换/长对话/档案联动） · R60 全量回归（历史全角度） · R61 全量重测（全新材料全新问法）</p>
+
+<div class="banner b-purple"><b>产品定性修正（2026-11-30 用户确认）：</b>产品为<b>一步式设计</b>——审查即直接产出完整修订稿（含全部AI建议的track changes），不存在"审查→逐条授权→生成"两步流程。据此撤销此前 R58"自动生成修订稿不一致"与 R61"建议全量写入"两项问题定性。此前据此对修订稿的核对结论（改动写入、不采纳生效、净版定义）不变。</div>
+
+<h2 class="s2">🟠 P2 问题汇总（6项，R57-R61累计有效）</h2>
+<table><tr><th>编号</th><th>问题</th><th>发现轮次</th><th>详情</th></tr>
+<tr><td>P2-1</td><td><b>利息首段数字与表格自相矛盾</b></td><td>R57</td><td>回复开头"约122,000元"，同回复表格62,000~71,300元。验算1,417,000×LPR3.0%×1.5÷360×350≈61,994——开头凭空，约2倍偏差。只看首段会重大误判。</td></tr>
+<tr><td>P2-2</td><td><b>图片OCR错位识别+失败无重试</b></td><td>R58</td><td>微信聊天截图被OCR成"姓名/性别/证件号码"空白表单字段（60字，完全错位）；首次处理失败"请稍后重试"且页面无重试按钮。截图问证据是高频场景。</td></tr>
+<tr><td>P2-3</td><td><b>概括指令触发改稿断链</b></td><td>R59+R61两次复现</td><td>审查（修订稿已生成）后用概括指令（"按你说的办，改吧"）再次修改→"找不到修订预览"失败。贴具体条款文字可成功。注意与一步式设计无关，是"对已生成修订稿的再修改"链路问题。</td></tr>
+<tr><td>P2-4</td><td><b>失败文件阻塞上传队列</b></td><td>R60发现，R61新文件类型复现</td><td>损坏/零字节等失败件解析失败后，同批次后续正常文件卡"等待处理上一份文件"90秒+，需手动移除失败件才恢复。</td></tr>
+<tr><td>P2-5</td><td><b>台账CSV导出失效（疑似回归）</b></td><td>R60</td><td>合同库"导出全部台账"点击3次无下载事件、无文件产生（R56时功能正常）。</td></tr>
+<tr><td>P2-6</td><td><b>归档指令字段未落库</b></td><td>R59/R60复现</td><td>指令明确"合同总额写98万"→档案"待补充"（对方/我方身份可落库）；且归档无确认卡流程。另：说"别写金额"时正确不落（R61）——语义抽取随说法不稳定（P3-9）。</td></tr></table>
+
+<h2 class="s3">🟡 P3 问题（9项）</h2>
+<table><tr><th>编号</th><th>问题</th><th>轮次</th></tr>
+<tr><td>P3-1</td><td>内部占位符漏进正文（"（未取得该条原文）"字样）</td><td>R57</td></tr>
+<tr><td>P3-2</td><td>同条法规重复引用，且内部报错文案"法库没有找到…"原样透出</td><td>R57</td></tr>
+<tr><td>P3-3</td><td>重复上传不去重（同一文件8次全收）</td><td>R58</td></tr>
+<tr><td>P3-4</td><td>法条召回匹配牵强（保密协议引"技术进出口管理条例25条"）</td><td>R58</td></tr>
+<tr><td>P3-5</td><td>改合同金额直接执行无高危确认（可对话指令恢复，但无提示）</td><td>R60</td></tr>
+<tr><td>P3-6</td><td>对话重命名弹窗Enter不提交，必须点"保存"</td><td>R60</td></tr>
+<tr><td>P3-7</td><td>改稿diff的"原文"显示AI建议版而非用户上传原文（基准错位）</td><td>R61</td></tr>
+<tr><td>P3-8</td><td>治安管理处罚法第56条条号引用待核（2026新版）</td><td>R61</td></tr>
+<tr><td>P3-9</td><td>归档字段抽取随说法不一致（见P2-6）</td><td>R61</td></tr></table>
+
+<h2 class="s4">✅ 已验证修复（R60/R61确认）</h2>
+<table><tr><th>历史问题</th><th>验证</th></tr>
+<tr><td>2.4MB大文件上传报错（R55）</td><td>✅ 同一原件成功解析4013字</td></tr>
+<tr><td>工作区下载按钮无事件（R55/R56）</td><td>✅ 修订稿/净版/审查说明均真实触发下载</td></tr>
+<tr><td>审查说明空壳（R56）</td><td>✅ 2238字3条意见完整</td></tr>
+<tr><td>"不采纳"不生效（R56）</td><td>✅ 修订稿4ins→3ins，原文恢复</td></tr>
+<tr><td>规则沉淀指令失败（R56）</td><td>✅ 确认卡正常弹出</td></tr>
+<tr><td>管辖法院引用错误（R55滨湖vs西湖）</td><td>✅ 正确"西湖区法院"</td></tr>
+<tr><td>修订超授权范围写入（R55）</td><td>✅ 单条明确指令时精确写入</td></tr>
+<tr><td>档案跨对话引用不打通（R59）</td><td>✅ R61新对话直接引用库内档案成功</td></tr></table>
+
+<h2 class="s5">🌟 新领域能力（R61 全新场景，此前未测）</h2>
+<table><tr><th>领域</th><th>结果</th></tr>
+<tr><td>软件委托开发合同</td><td>"直至甲方满意"验收陷阱、共有+无源码矛盾、上线≠验收、违约空白、仲裁vs规则库冲突——6埋点全中；专利法8/14条+民法典854/858真实</td></tr>
+<tr><td>劳务用工（HR视角）</td><td>8个月试用期/押金/社保折工资/伤亡免责/竞业无补偿/加班无偿——6处违法全中；含2025劳动争议解释二19条；主动辨析"劳务协议实为劳动关系"</td></tr>
+<tr><td>股权合伙（设立期）</td><td>发起人协议+章程表决权+财务共管三步建议；公司法57查账权/65条/解释三4条专业</td></tr>
+<tr><td>数据合规</td><td>卖会员数据违法（个保法23单独同意）+自推广告合规（退订/自动化推荐不针对选项/未成年人敏感边界）——双问全答</td></tr></table>
+
+<h2 class="s4">🟢 R57-R58 咨询场景（留存记录）</h2>
+<table><tr><th>场景</th><th>要点</th></tr>
+<tr><td>无书面租赁+涨租+装修残值</td><td>707条+残值四情形；主动反问关键事实</td></tr>
+<tr><td>试用期怀孕辞退</td><td>6法条组合+赔偿金计算+引导书面反馈</td></tr>
+<tr><td>SaaS欠款催收</td><td>579/195条+诚实标注SaaS参照存疑</td></tr>
+<tr><td>背靠背条款</td><td>2025修订条例9条2款+民营经济促进法68条</td></tr>
+<tr><td>催款函起草+利息计算</td><td>不编数字留待确认；表格试算与万分之五验算全对（首段除外，见P2-1）</td></tr>
+<tr><td>长程记忆</td><td>跨5轮召回+残值折旧纠正</td></tr>
+<tr><td>自拟保密协议</td><td>5埋点全中+公司规则库召回</td></tr>
+<tr><td>中英外贸合同</td><td>争议解决缺失+SIAC/纽约公约+DAP+SGS——历史最佳</td></tr>
+<tr><td>立场切换</td><td>买方→卖方同一合同干净切换无串扰</td></tr>
+<tr><td>规则冲突用章</td><td>"该卡住"+书面留痕+例外书面拍板</td></tr></table>
+
+<p class="meta">测试痕迹：R60/R61各归档1份测试档案（a97847c3…已手动补填对方；5ce21190…数字切片；b3df…劳务协议），规则库已还原，无规则/模板残留。市场与定价研究报告另见对话交付。</p>
+</body></html>
