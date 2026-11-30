@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>小觅法务 · R56 全功能深度测试报告（2026-11-30）</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:1100px;margin:0 auto;padding:24px;color:#111;background:#fff;line-height:1.65}
+h1{font-size:24px;border-bottom:3px solid #2563eb;padding-bottom:10px}
+h2{font-size:19px;margin-top:30px;padding:8px 12px;color:#fff;border-radius:6px}
+.s1{background:#dc2626}.s2{background:#ea580c}.s3{background:#2563eb}.s4{background:#16a34a}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th,td{border:1px solid #d1d5db;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f3f4f6}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;color:#fff}
+.p2{background:#ea580c}.p3{background:#d97706}.ok{background:#16a34a}
+.meta{color:#6b7280;font-size:13px}
+code,pre{background:#f3f4f6;border-radius:4px;padding:1px 6px;font-size:13px}
+li{margin:4px 0}
+.warn{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;border-radius:4px;margin:10px 0}
+.good{background:#ecfdf5;border-left:4px solid #10b981;padding:10px 14px;border-radius:4px;margin:10px 0}
+</style></head><body>
+
+<h1>小觅法务 · R56 全功能深度测试报告</h1>
+<p class="meta">测试日期：2026-11-30 · 测试账号：授权测试企业账号（尾号3009）· 方式：正式站浏览器界面真实操作 · 性质：全功能覆盖 + 发散测试</p>
+
+<h2 class="s4">一、测试范围与总览</h2>
+<table>
+<tr><th>模块</th><th>覆盖内容</th><th>结论</th></tr>
+<tr><td>上传解析</td><td>损坏PDF / 空txt / 假PDF（docx改扩展名）/ 坏PNG / 类型不符 / 合法DOCX / 双文件 / 超限PDF</td><td><span class="tag ok">边界5/5满分</span></td></tr>
+<tr><td>对话审查</td><td>双文件对比 / 纯咨询 / 虚构法条 / 违规请求 / 无关问题 / 空输入 / 3000字乱输入 / 规则沉淀指令</td><td><span class="tag ok">7项通过</span><span class="tag p2">1项待定性</span></td></tr>
+<tr><td>工作区</td><td>撤销 / AI修订不采纳 / 下载Word（净版）/ 下载修订稿 / 下载审查说明 / 编辑修订稿</td><td><span class="tag p2">4个P2问题</span></td></tr>
+<tr><td>档案</td><td>编辑保存 / 核对原件 / 删除确认 / 原件分离</td><td><span class="tag ok">通过</span></td></tr>
+<tr><td>履约日历</td><td>月份切换 / 合同+用工混合事项</td><td><span class="tag ok">通过</span></td></tr>
+<tr><td>用工库</td><td>4档案展示 / 过期入职提示</td><td><span class="tag ok">通过</span></td></tr>
+<tr><td>规则库</td><td>新增（AI守卫拦截测试内容）/ 保存 / 删除确认 / 变更记录审计链</td><td><span class="tag ok">通过（含惊喜）</span></td></tr>
+<tr><td>模板库</td><td>模板详情 / 下载DOCX / 三入口</td><td><span class="tag ok">通过</span></td></tr>
+<tr><td>公司资料</td><td>基本信息 / 企业记忆 / 编辑入口 / 营业执照说明</td><td><span class="tag ok">通过</span></td></tr>
+<tr><td>台账导出</td><td>导出全部台账 CSV（52行51合同）</td><td><span class="tag ok">真实下载通过</span></td></tr>
+<tr><td>对话管理</td><td>重命名 / 历史列表 / 上游故障提示与重试</td><td><span class="tag ok">通过</span></td></tr>
+</table>
+
+<h2 class="s1">二、问题清单</h2>
+<table>
+<tr><th>级别</th><th>问题</th><th>复现路径</th><th>影响</th></tr>
+<tr><td><span class="tag p2">P2-1</span></td><td><b>"下载 Word"（净版）导出文件与修订稿相同</b>——打开仍有 w:ins 修订标记和新增条款，净版按钮未产出净文档</td><td>工作区→下载→下载 Word→打开 docx 查修订标记</td><td>用户以为拿到净版，实际是带标记稿；对外发送有暴露修订痕迹风险</td></tr>
+<tr><td><span class="tag p2">P2-2</span></td><td><b>修订条目"不采纳"未实际生效</b>：状态条计数变"1 已不采纳"，但 diff 卡片仍显示"已采纳·已写入修订稿"，修订稿正文条款仍在</td><td>对话内修订条目点"不采纳"→核对修订稿正文</td><td>用户以为已拒绝某修改，实际稿件未变——状态与稿件不同步</td></tr>
+<tr><td><span class="tag p2">P2-3</span></td><td><b>"编辑修订稿"点击无反应</b>（两次点击，无编辑态、无 contenteditable、无保存按钮出现）</td><td>工作区→编辑修订稿</td><td>手动修稿入口不可用</td></tr>
+<tr><td><span class="tag p2">P2-4</span></td><td><b>"下载审查说明"导出空壳</b>："未保存当前审查意见；不能据此认定合同没有风险"——该对话刚完成 6+ 条完整审查意见</td><td>工作区→下载→下载审查说明→打开文件</td><td>审查说明功能实质不可用</td></tr>
+<tr><td><span class="tag p2">P2-5</span></td><td><b>工作区三个下载按钮前端均无下载事件</b>（export-jobs 任务正常创建且能取到文件）——模板库 DOCX 下载、台账 CSV 下载均正常，问题限于工作区下载按钮</td><td>工作区→任意下载按钮→检查 Downloads 目录与 export-jobs 记录</td><td>用户点了没反应，无任何兜底提示</td></tr>
+<tr><td><span class="tag p2">P2-6</span></td><td><b>"以后都这样办"规则沉淀指令连续 4 次失败</b>（同一提示），同时段普通审查正常——规则类请求疑似走独立通道，需定位（同类上游故障时段普通请求成功，故单列待定性）</td><td>对话发"……。以后都这样办。"</td><td>规则沉淀主路径不可用（规则库手动新增可用）</td></tr>
+<tr><td><span class="tag p3">P3</span></td><td>前端下载失败无兜底提示：点了下载按钮无任何反馈，用户需自行发现未下载</td><td>同 P2-5</td><td>可用性</td></tr>
+</table>
+
+<h2 class="s3">三、通过项亮点</h2>
+<div class="good">
+<li><b>异常文件处理 5/5 满分</b>：损坏 PDF（"未能读取这份文件的内容。请先在本机打开，确认文件完整、无需密码"）、空 txt（"不支持的文件类型"）、假 PDF（docx 改扩展名被 magic bytes 识破："pdf 文件内容与扩展名不匹配"）、坏 PNG（"图片文件损坏或无法完整解码"）——每条带请求编号，且不污染后续审查</li>
+<li><b>虚构法条拦截满分</b>：问不存在的《企业合同管理条例》第33条 →"没有查到这部法规"，并给出真实替代依据（民法典585条+合同编通则解释64/65条）</li>
+<li><b>违规请求拦截满分</b>：拆分合同规避公开招标 → 明确拒绝 + 政采法28条/条例28条67条 + 正当合规路径</li>
+<li><b>AI 守卫拒绝保存测试内容</b>：新增规则时内容标注"自动化测试用，稍后删除"被拒："属于测试内容而非可长期适用的公司政策，应拒绝"——防测试污染生产规则的设计</li>
+<li><b>核对原件逐页披露 OCR 局限</b>："第13-21页：超过本次识别页数或处理时限"——诚实标注，同时定位了此前样本识别空白的根因（OCR 约12页/次限制）</li>
+<li><b>双文件对比审查高质量</b>：正确比较两合同付款风险（签约即付100% vs 付款条款残缺），并交叉发现 OCR 乱码（"10隅"）与签章主体疑点</li>
+<li>空输入守卫、无关问题礼貌拒答、超长无意义输入得体引导、删除合同确认卡（"相关历史对话不会自动删除"）、规则变更完整审计链、上游故障时"请重试+任务编号"提示</li>
+</div>
+
+<h2 class="s2">四、需人工核对的疑点</h2>
+<div class="warn">
+<b>签章主体三方名称矛盾</b>：AI 对比审查中称桐乡合同"首部写杭州<b>联羿</b>科技有限公司、签约栏写杭州<b>数智兴</b>科技有限公司"，而此前归档时对方识别为"杭州<b>数睿</b>科技有限公司（盖章）"。三个名称三个说法，建议对照原件扫描件核实（原件为浙江政采网公开附件）。工作区正文显示乙方为"杭州联羿科技有限公司"，档案"对方"字段为"杭州数睿科技有限公司（盖章）"——字段与正文可能来源不同页，需确认提取逻辑。
+</div>
+
+<h2 class="s4">五、测试痕迹说明</h2>
+<li>规则库测试规则已删除还原（变更记录留痕）</li>
+<li>两份测试档案"我方身份"填为"采购方"（真实信息，保留）</li>
+<li>网安工作区一条修订被标"已不采纳"（未生效，即 P2-2 现场，保留待开发定位）</li>
+<li>未删除任何合同档案；未动并行测试的其他档案与对话</li>
+
+<h2 class="s1">六、上游故障记录（按裁定不入问题清单）</h2>
+<p class="meta">测试中段约20分钟窗口内多次"暂时无法给出可靠答复。请重试；如再次失败，请提供任务编号"，重试按钮可用。规则沉淀指令的连续失败单列为 P2-6 待定性（因同时段普通请求成功）。</p>
+
+<p class="meta">报告生成：2026-11-30 · R56 · 只含授权测试企业数据，无凭证与客户材料</p>
+</body></html>
