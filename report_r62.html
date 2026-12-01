@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R62 起草·修订·审查链路验收测试报告</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:880px;margin:0 auto;padding:40px 24px;color:#1f2328;line-height:1.75;background:#fafbfc}
+h1{border-bottom:3px solid #0969da;padding-bottom:12px;font-size:1.6em}
+h2{border-left:4px solid #0969da;padding-left:12px;margin-top:36px;font-size:1.25em}
+table{border-collapse:collapse;width:100%;margin:16px 0;background:#fff}
+th,td{border:1px solid #d0d7de;padding:8px 12px;text-align:left;font-size:.95em}
+th{background:#f0f4f8}
+.ok{color:#1a7f37;font-weight:600}.bad{color:#cf222e;font-weight:600}.warn{color:#9a6700;font-weight:600}
+.meta{color:#656d76;font-size:.9em}
+.tag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.8em;font-weight:600;margin-right:6px}
+.t-ok{background:#dafbe1;color:#1a7f37}.t-p2{background:#ffebe9;color:#cf222e}
+.card{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:16px 20px;margin:14px 0}
+</style>
+</head>
+<body>
+<h1>R62 起草 · 修订 · 审查 链路验收测试报告</h1>
+<p class="meta">测试日期：2026-12-01 ｜ 人设：觅径科技（软件公司·天津）行政兼法务经办人 ｜ 验收标准：①程序产出完整性（正常输出/可下载/可打开）②法条溯源真实性（LLM 法律判断对错单独标注不计入系统问题）</p>
+
+<h2>一、起草链路（此前未系统测试，本轮重点）</h2>
+<div class="card">
+<table>
+<tr><th>环节</th><th>结果</th><th>说明</th></tr>
+<tr><td>口述需求起草</td><td class="ok">✅</td><td>"叉车3台出租/月租6000/押金2万/维修/违约/争议"→生成《设备租赁合同》10条正文 + 附件一《叉车交付确认单》表格（含出厂编号/检验有效期/随车工具清单，超出预期）</td></tr>
+<tr><td>下载初稿</td><td class="ok">✅</td><td>净版 Word 3013 字，全要素（出租方/承租方/6000/押金/维修/违约/争议/叉车）可打开</td></tr>
+<tr><td>编辑合同</td><td class="ok">✅</td><td>10 个可编辑区 + 保存修改/取消编辑 + 下载合同草稿</td></tr>
+<tr><td>追加修改（起草↔修订联动）</td><td class="ok">✅</td><td>两条要求 → 3 处精确修改：占用费自动取合同 3.1 月租 18000 为基数+截止时点；恢复原状保留合理磨损例外；禁转租扩展具体情形+"占用费不足弥补损失可另行主张"兜底</td></tr>
+<tr><td>批注卡交互</td><td class="ok">✅</td><td>已采纳/不采纳/继续修改三键 + 修改说明 + 时间戳，导出记录 4 处</td></tr>
+</table>
+</div>
+
+<h2>二、修订链路</h2>
+<div class="card">
+<table>
+<tr><th>环节</th><th>结果</th><th>说明</th></tr>
+<tr><td>精确指令断链复测</td><td class="ok">✅</td><td>"把维修条款改成…"一次成功——R61 概括指令断链本轮未复现（改用贴条款/明确指令均正常）</td></tr>
+<tr><td>一条指令联动多处</td><td class="ok">✅</td><td>维修分工指令 → 6.1 保养拆分 + 6.5 响应时限填空（48小时）两处联动，特种设备定期检验义务正确保留</td></tr>
+<tr><td>修订稿下载（首版）</td><td class="ok">✅</td><td>2 ins / 2 del 精确对应，docx 内核验"48小时""日常保养由乙方"均在修订块中</td></tr>
+<tr><td>追加修改后下载</td><td class="bad">❌ P2</td><td>见第四节（回归）</td></tr>
+</table>
+</div>
+
+<h2>三、法条溯源核验（专项，全部通过 → 撤销 R61 待核项）</h2>
+<div class="card">
+<table>
+<tr><th>法条</th><th>核验结果</th><th>核验方式</th></tr>
+<tr><td>治安管理处罚法 第56条</td><td class="ok">✅ 真实</td><td>2026-01-01 施行新版：非法出售/提供个人信息可拘留 → R61 P3 待核项<b>撤销</b></td></tr>
+<tr><td>民法典 第854条</td><td class="ok">✅ 真实</td><td>委托开发合同违约责任，R61 软件开发场景引用正确</td></tr>
+<tr><td>民法典 第858条</td><td class="ok">✅ 交叉确认</td><td>同章技术开发合同条款，引用上下文一致</td></tr>
+<tr><td>专利法 第14条</td><td class="ok">✅ 真实</td><td>国家知识产权局原文：共有权利行使（约定优先/单独实施/普通许可/全体同意）</td></tr>
+<tr><td>公司法 第57条</td><td class="ok">✅ 真实</td><td>2023 修订：股东知情权+会计账簿/凭证查阅+书面请求与不正当目的拒绝</td></tr>
+<tr><td>劳动争议解释（二）第19条</td><td class="ok">✅ 真实</td><td>最高法院公报原文（2025-09-01 施行）：社保弃缴约定无效——<b>2025 新司法解释未幻觉，高价值确认</b></td></tr>
+</table>
+</div>
+
+<h2>四、新问题</h2>
+<div class="card">
+<p><span class="tag t-p2">P2</span><b>工作区导出功能全部失效（疑似回归，阻断交付闭环）</b></p>
+<table>
+<tr><th>项</th><th>内容</th></tr>
+<tr><td>现象</td><td>工作区"下载修订稿 / 下载净版 Word / 下载 PDF"三个按钮：点击 → POST <code>/api/contract-workspaces/{id}/export-jobs</code> → HTTP 202（status=queued）→ 前端<b>零轮询、零下载事件</b> → 文件永不落地。3-8 分钟网络监听多次复现确认。</td></tr>
+<tr><td>影响范围</td><td>起草件（17:03 首次下载成功，<b>追加修改之后</b>失效）+ R61 上传件工作区（R61 当轮下载成功，本轮复测失效）</td></tr>
+<tr><td>对照组</td><td>合同库详情页"导出 Word"正常（12 秒落地核验通过）</td></tr>
+<tr><td>定性</td><td>回归（R60 修订稿下载✅ / R61 修订稿下载✅ / R62 起草初稿✅ → 追加修改后及当前全部失效）；浏览器下载通道本身正常（Chrome History 中历史下载记录完整）</td></tr>
+<tr><td>现场数据</td><td>工作区 <code>generated:ebe0f2be-d99a-4761-87b5-9e7e1869b637</code>，导出 job sequence=5，snapshot_sha256=a3c83d9f…</td></tr>
+</table>
+</div>
+
+<h2>五、结论</h2>
+<div class="card">
+<p><span class="tag t-ok">按验收标准</span> 起草 / 修订 / 审查三链路的<b>智能产出、正文生成、批注交互、修改联动均正常</b>；程序层唯一阻断点是<b>工作区导出回归（P2）</b>。法条溯源专项 6 项全部核验为真实法条（含 2025 新司法解释），R61 遗留待核项全部撤销。按"程序产出没问题 + 法条可溯源 = 系统没问题"标准：除导出回归外，<b>三链路验收通过</b>。</p>
+</div>
+<p class="meta"><a href="index.html">← 返回报告总览</a> ｜ R61 汇总：<a href="report_r61.html">report_r61.html</a></p>
+</body>
+</html>
