@@ -1,4 +1,25 @@
+# 小觅法务产品实测与改进报告
 
+小觅法务产品体验测试的归档站点，收录多轮体验测试的问题清单、修复记录与优秀案例。由天津觅径科技有限公司维护。
+
+- 在线访问：https://maggotxy.github.io/mijing-legal-ux-report/
+- 产品官网：https://mjvia.com
+
+## 目录
+
+| 文件 | 内容 |
+| --- | --- |
+| `index.html` | 报告首页，汇总各轮测试结论与界面实录 |
+| `report_online.html` | 线上版本实测报告 |
+| `r47_report.html` / `report_r52.html` / `report_r56.html` / `report_r58.html` / `report_r61.html` / `report_r62.html` | 各轮次体验测试报告 |
+| `problems_104.html` | 问题清单（104 项） |
+| `core_problems.html` | 核心问题归因 |
+| `dev_fix_list.html` | 开发修复清单 |
+| `excellent_cases.html` | 优秀案例 |
+
+## 说明
+
+报告基于测试账号在测试环境中的实测记录。AI 生成内容仅供参考，不构成法律建议。
 
 ---
 
